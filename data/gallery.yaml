@@ -1,0 +1,53 @@
+# Photo albums. To add a photo: put the file in assets/images/gallery/<folder>/
+# and add a line below. "featured: true" puts it on the home page strip.
+albums:
+  - title: Summer camp
+    photos:
+      - { file: summer/T53-CLL-2019.jpg, caption: "Camp Long Lake, 2019" }
+      - { file: summer/cll-ribbons-2014.jpg, caption: "Camp-wide relay at Camp Long Lake, 2014" }
+      - { file: summer/flag-ret-2.jpg, caption: "Flag retirement ceremony" }
+      - { file: summer/flag-ret-1.jpg, caption: "Flag retirement ceremony" }
+      - { file: summer/summer_camp.jpg, caption: "Welcome to Camp Long Lake" }
+
+  - title: High adventure
+    photos:
+      - { file: adventure/T053P-IMG_0642s.jpg, caption: "Hiking at Philmont", featured: true }
+      - { file: adventure/T053P-IMG_20130629_131427_081s.jpg, caption: "Philmont Scout Ranch, 2013" }
+      - { file: adventure/T053P-IMG_0687s.jpg, caption: "Climbing at Philmont" }
+      - { file: adventure/high_adventure.jpg, caption: "High adventure" }
+      - { file: adventure/t053-sb-a-welcome-to-sea-base-s.jpg, caption: "Florida Sea Base" }
+      - { file: adventure/t053-sb-d-training-s.jpg, caption: "Scuba training" }
+      - { file: adventure/t053-sb-e-fsb-coral-reef-fleet-s.jpg, caption: "The fleet at Sea Base" }
+      - { file: adventure/t053-sb-french-grunts-on-davis-reef-s.jpg, caption: "French grunts on Davis Reef" }
+      - { file: adventure/t053-sb-g-stingray-1-s.jpg, caption: "A stingray at Sea Base" }
+
+  - title: Weekend outings
+    photos:
+      - { file: outings/campseton.jpg, caption: "Camp Seton, 2010", featured: true }
+      - { file: outings/campseton2.jpg, caption: "Camp Seton campsite, 2010" }
+      - { file: outings/canoe1.jpg, caption: "Canoeing outing", featured: true }
+      - { file: outings/canoe.jpg, caption: "Canoeing outing" }
+      - { file: outings/canoe3.jpg, caption: "Canoeing outing" }
+      - { file: outings/devilslake.jpg, caption: "Devil's Lake State Park, 2014" }
+      - { file: outings/devilslake2.jpg, caption: "Camp at Devil's Lake" }
+      - { file: outings/devilslake3.jpg, caption: "Kitchen tent at Devil's Lake" }
+      - { file: outings/devilslake4.jpg, caption: "An evening at Devil's Lake" }
+      - { file: outings/devilslake5.jpg, caption: "Devil's Lake" }
+      - { file: outings/mauthelake.jpg, caption: "On the trail around Mauthe Lake, 2010" }
+      - { file: outings/mauthelake2.jpg, caption: "Mauthe Lake Recreation Area" }
+      - { file: outings/kohler_camping-min.jpg, caption: "Camping at Kohler-Andrae State Park" }
+
+  - title: Serving our community
+    photos:
+      - { file: volunteering/bearchair.jpg, caption: "Helping Cub Scouts build chairs", featured: true }
+      - { file: volunteering/charter.jpg, caption: "Scout Sunday service" }
+      - { file: volunteering/church.jpg, caption: "Service project at Forest Park Presbyterian Church" }
+      - { file: volunteering/sff2.jpg, caption: "Scouting for Food" }
+      - { file: volunteering/polar1.jpg, caption: "Polar Plunge" }
+      - { file: volunteering/polar2.jpg, caption: "Polar Plunge" }
+
+  - title: Troop 53
+    photos:
+      - { file: troop/troop_53_neck-min.jpg, caption: "The Troop 53 neckerchief" }
+      - { file: troop/troop_53_sign-min.jpg, caption: "Troop 53 sign" }
+      - { file: troop/troop_53_sign2-min.jpg, caption: "Troop 53 sign" }

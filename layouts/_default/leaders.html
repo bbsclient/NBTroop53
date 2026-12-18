@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{ $l := hugo.Data.leaders.leaders }}
+<div class="wrap">
+  <h2>Scoutmaster and assistants</h2>
+  <ul class="people">{{ range $l.scoutmasters }}<li><strong>{{ .name }}</strong><span>{{ .position }}</span></li>{{ end }}</ul>
+  <h2>Troop committee and charter organization</h2>
+  <ul class="people">{{ range $l.committee }}<li><strong>{{ .name }}</strong><span>{{ .position }}</span></li>{{ end }}</ul>
+  <p class="note">Want to help? See <a href="{{ "join/" | relURL }}">how adults can get involved</a>.</p>
+</div>
+{{ end }}

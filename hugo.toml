@@ -1,0 +1,62 @@
+# Troop 53 website configuration.
+# Everything a volunteer might need to change (meeting time, email, hero photo,
+# calendar) lives in the [params] section below.
+
+baseURL = "http://www.pacunits.org/t53/"   # switch to https:// if the server supports it
+locale = "en-US"
+title = "New Berlin Troop 53"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+  description = "Scouts BSA Troop 53 serves youth in the greater New Berlin, Wisconsin area. Chartered by Forest Park Presbyterian Church, Potawatomi Area Council."
+  email = "Troop53@pacunits.org"
+
+  # Home page photo. Path is relative to assets/images/gallery/.
+  # To change it: add a photo to that folder and update these two lines.
+  heroImage = "summer/T53-CLL-2019.jpg"
+  heroAlt = "Troop 53 Scouts and leaders holding a Camp Long Lake banner"
+
+  meetingDay = "Mondays"
+  meetingTime = "7:00 to 8:30 PM"
+  meetingPlace = "Forest Park Presbyterian Church, Sunny Slope Road, New Berlin"
+  meetingDirections = "We meet in the lower-level community room. Enter through the lower rear door."
+  charterOrg = "Forest Park Presbyterian Church"
+  charterURL = "https://www.forestparkpcusa.org/"
+  founded = 1972
+
+  # Google Calendar used for the "Coming up" list and the Calendar page.
+  calendarId = "mkniks29onvr3gp9uai32lr4ucnhk0j7@import.calendar.google.com"
+  calendarKey = "AIzaSyCR3-ptjHE-_douJsn8o20oRwkxt-zHStY"
+  calendarEmbed = "https://calendar.google.com/calendar/embed?src=mkniks29onvr3gp9uai32lr4ucnhk0j7%40import.calendar.google.com&ctz=America%2FChicago"
+
+  github = "https://github.com/bbsclient/NBTroop53"
+
+[[menus.main]]
+  name = "Join us"
+  pageRef = "/join"
+  weight = 10
+[[menus.main]]
+  name = "Calendar"
+  pageRef = "/calendar"
+  weight = 20
+[[menus.main]]
+  name = "Photos"
+  pageRef = "/photos"
+  weight = 30
+[[menus.main]]
+  name = "Eagle Scouts"
+  pageRef = "/eagles"
+  weight = 40
+[[menus.main]]
+  name = "Leaders"
+  pageRef = "/leaders"
+  weight = 50
+[[menus.main]]
+  name = "Resources"
+  pageRef = "/resources"
+  weight = 60
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 70

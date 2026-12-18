@@ -1,56 +1,46 @@
-# Troop 53 Public Web Site
+# New Berlin Troop 53 website
 
-This is New Berlin Troop 53's Public Web Site. It uses GatsbyJS for
-the build system and TailwindCSS for styling.
+Public site for Troop 53, built with [Hugo](https://gohugo.io/). It is plain HTML, CSS and a little
+JavaScript. There is nothing to run on the server and no `node_modules`.
 
-# How to setup to build
+## See the site on your computer
 
-Install Gatsby CLI:
+1. Install Hugo (extended edition). On Windows: `winget install Hugo.Hugo.Extended`
+2. In this folder run `hugo server`
+3. Open http://localhost:1313/t53/
 
-```
-npm i --global gatsby-cli
-```
+`hugo --minify` builds the finished site into the `public` folder.
 
-# How to build
+## Everyday edits
 
-Clone the repository locally and install node.js
+| To change | Edit this file | What to do |
+|---|---|---|
+| Add an Eagle Scout | `data/eagles.yaml` | Add a line at the end with the next `num`. Copy the line above and change it. |
+| Update leaders | `data/leaders.yaml` | Add, remove or change a `name` and `position`. |
+| Add a form or link | `data/resources.yaml` | Copy an existing entry. For a file, put it in `static/downloads/` and use `url: "downloads/File%20Name.pdf"`. |
+| Add photos | `data/gallery.yaml` | Put the picture in `assets/images/gallery/<folder>/`, then add a line with `file` and `caption`. Add `featured: true` to show it on the home page. Big photos are fine, the site makes web-sized copies. |
+| Home page photo | `hugo.toml` | Change `heroImage` and `heroAlt`. |
+| Meeting day, time, place, email | `hugo.toml` | Everything under `[params]`. |
+| Join, About, Contact text | `content/*.md` | Plain text with Markdown. |
+| Upcoming events | Google Calendar | The home page reads the troop calendar. No site change needed. |
 
-Then run:
+## Publishing
 
-```
-npm install
-npm run build
-```
+Pushing to the `main` branch runs `.github/workflows/deploy.yml`, which builds the site and uploads it by FTP.
+Setup steps and the four secrets it needs are written at the top of that file.
 
-Output should be in a directory called `public`.
+Before the first run, remove the old Gatsby files from the server folder (or move them aside).
+The deploy only manages files it uploaded itself, so old files would otherwise stay behind.
+Keep `downloads/` if other pages link to those files.
 
-# How to test locally
+## Look and feel
 
-To test the site locally run:
+Colors come from the troop neckerchief (red and navy) and campaign hat (khaki). They are variables at the top of
+`assets/css/main.css`. Fonts (Bitter and Source Sans 3) are stored in `static/fonts`, so visitors make no requests to other sites.
+The site follows each visitor's light or dark setting and prints cleanly.
 
-```
-npm run develop
-```
+## Notes
 
-Enter this URL in browser:
-http://localhost:8000
-
-## Format and lint
-
-- `npm run analyze` - See what ESLint and Prettier can fix
-- `npm run fix` - Run Prettier and ESLint with the `--fix` option
-
-## Build your site
-
-Use `npm run build` to build your site for production.
-
-## Problems
-
-If there are unexpected problems with the build, it could be due to the Gatsby Cache.  Use 'npm run clean' to remove the cache and public folder.  
-
-## Resources
-
-- [Gatsby documentation](https://www.gatsbyjs.org/docs/)
-- [Tailwind documentation](https://tailwindcss.com/docs/what-is-tailwind/)
-- [Prettier documentation](https://prettier.io/docs/en/index.html)
-- [ESLint documentation](https://eslint.org/docs/user-guide/configuring)
+- The calendar list uses a Google Calendar API key. In Google Cloud Console, restrict that key to the Calendar API and to
+  the website address so nobody else can use it.
+- `baseURL` in `hugo.toml` is `http://`. Change it to `https://` if the server supports HTTPS.
