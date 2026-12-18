@@ -44,4 +44,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_DIR }}
           local-dir: ./public/
-          protocol: ftps   # change to "ftp" only if the host does not support FTPS
+          protocol: ftp   # change to "ftp" only if the host does not support FTPS
