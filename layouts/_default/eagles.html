@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{ $s := hugo.Data.eagles.scouts }}
+{{ $first := (index $s 0).year }}
+{{ $last := (index (sort $s "num" "desc") 0).year }}
+<header class="page-head"><div class="wrap eagle-head">
+  {{ with resources.Get "images/eagle_badge.svg" }}<img src="{{ .RelPermalink }}" alt="" width="96" height="96">{{ end }}
+  <div>
+    <h1>Eagle Scouts</h1>
+    <p class="lede">{{ len $s }} Scouts of Troop 53 have earned Scouting's highest rank since {{ $first }}.</p>
+  </div>
+</div></header>
+<div class="wrap">
+  <label class="filter">Find a name <input type="search" id="eagle-filter" autocomplete="off"></label>
+  {{ range seq (mul (div $last 10) 10) -10 (mul (div $first 10) 10) }}
+    {{ $d := . }}
+    {{ $rows := where (where (sort $s "num" "desc") "year" "ge" $d) "year" "lt" (add $d 10) }}
+    {{ if $rows }}
+    <section class="decade">
+      <h2>{{ $d }}s</h2>
+      <table>
+        <thead><tr><th scope="col">No.</th><th scope="col">Name</th><th scope="col">Board of review</th></tr></thead>
+        <tbody>{{ range $rows }}<tr><td>{{ .num }}</td><td>{{ strings.Trim .name " " }}</td><td>{{ .bor }}</td></tr>{{ end }}</tbody>
+      </table>
+    </section>
+    {{ end }}
+  {{ end }}
+  <p class="muted" id="eagle-none" hidden>No Eagle Scout matches that name.</p>
+</div>
+{{ end }}

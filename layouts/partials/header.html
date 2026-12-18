@@ -1,0 +1,17 @@
+{{ $p := . }}
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="{{ "" | relURL }}">
+      <span class="mark">{{ partial "fleur.html" . }}</span>
+      <span class="brand-text"><strong>Troop 53</strong><small>New Berlin, Wisconsin</small></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Show menu">
+    <label for="nav-toggle" class="burger" aria-hidden="true">Menu</label>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {{ range site.Menus.main }}<li><a href="{{ .URL }}"{{ if $p.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}<li><a class="btn btn-sm" href="{{ "contact/" | relURL }}"{{ if eq $p.RelPermalink ("contact/" | relURL) }} aria-current="page"{{ end }}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

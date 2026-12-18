@@ -1,1 +1,18 @@
 AddType image/svg+xml .svg .svgz
+AddType image/webp .webp
+AddType font/woff2 .woff2
+ErrorDocument 404 /t53/404.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+
+# CSS and JS file names change whenever their content changes, so they can be cached for a long time.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+</IfModule>

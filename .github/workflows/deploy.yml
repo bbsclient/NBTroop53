@@ -1,0 +1,47 @@
+# Builds the site with Hugo and uploads it to the web server over FTP
+# every time a change is pushed to the main branch.
+#
+# One-time setup: in GitHub go to Settings > Secrets and variables > Actions
+# and add these repository secrets:
+#   FTP_SERVER    the server name, e.g. ftp.example.com
+#   FTP_USERNAME  the FTP account name
+#   FTP_PASSWORD  the FTP account password
+#   FTP_DIR       folder on the server for the site, e.g. /public_html/t53/  (keep the trailing slash)
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:   # also lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.172.3"
+          extended: true
+
+      - name: Build
+        run: hugo --minify --gc
+
+      - name: Upload over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          local-dir: ./public/
+          protocol: ftps   # change to "ftp" only if the host does not support FTPS

@@ -1,0 +1,22 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := cond .IsHome (printf "%s | Scouts BSA in New Berlin, Wisconsin" site.Title) (printf "%s | %s" .Title site.Title) }}
+{{- $desc := or .Description site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with resources.Get (printf "images/gallery/%s" site.Params.heroImage) }}<meta property="og:image" content="{{ (.Resize "1200x webp q80").Permalink }}">{{ end }}
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+<link rel="preload" href="{{ "fonts/bitter-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/source-sans-3-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bitter";src:url("{{ "fonts/bitter-latin-wght-normal.woff2" | relURL }}") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("{{ "fonts/source-sans-3-latin-wght-normal.woff2" | relURL }}") format("woff2");font-weight:200 900;font-display:swap}
+</style>
+{{ $css := resources.Get "css/main.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

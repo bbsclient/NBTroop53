@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{ $p := site.Params }}
+{{ $hero := resources.Get (printf "images/gallery/%s" $p.heroImage) }}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>New Berlin <span class="nw">Troop 53</span></h1>
+      <p class="lede">Scouts BSA for youth in the greater New Berlin area. We camp, hike, canoe, dive and serve our community.</p>
+      <p class="actions">
+        <a class="btn" href="{{ "join/" | relURL }}">Visit a meeting</a>
+        <a class="btn btn-ghost" href="{{ "calendar/" | relURL }}">See upcoming events</a>
+      </p>
+    </div>
+    {{ with $hero }}{{ $h := .Resize "1200x webp q80" }}
+    <div class="hero-photo"><img src="{{ $h.RelPermalink }}" width="{{ $h.Width }}" height="{{ $h.Height }}" alt="{{ $p.heroAlt }}" fetchpriority="high"></div>
+    {{ end }}
+  </div>
+</section>
+
+<section class="wrap two">
+  <div class="meeting">
+    <h2>Weekly meeting</h2>
+    <p class="big">{{ $p.meetingDay }}, {{ $p.meetingTime }}</p>
+    <p>{{ $p.meetingPlace }}.</p>
+    <p>{{ $p.meetingDirections }}</p>
+    <p><a href="{{ "join/" | relURL }}">New here? Start with how to join.</a></p>
+  </div>
+  <div>
+    <h2>Coming up</h2>
+    <div id="events" data-calendar="{{ $p.calendarId }}" data-key="{{ $p.calendarKey }}" aria-live="polite"><p class="muted">Loading events&hellip;</p></div>
+    <noscript><p>Turn on JavaScript to see events here, or open the <a href="{{ "calendar/" | relURL }}">full calendar</a>.</p></noscript>
+    <p><a href="{{ "calendar/" | relURL }}">Full calendar</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap eagle-band">
+    {{ with resources.Get "images/eagle_badge.svg" }}<img src="{{ .RelPermalink }}" alt="" width="88" height="88">{{ end }}
+    <div>
+      <h2>{{ len hugo.Data.eagles.scouts }} Eagle Scouts since {{ (index hugo.Data.eagles.scouts 0).year }}</h2>
+      <p>Earning Eagle takes years of work. Here are the Scouts of Troop 53 who did it. <a href="{{ "eagles/" | relURL }}">See the list</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Life in the troop</h2>
+  <div class="strip">
+  {{ range hugo.Data.gallery.albums }}{{ range .photos }}{{ if .featured }}{{ $c := .caption }}
+    {{ with partial "photo.html" .file }}<a href="{{ "photos/" | relURL }}"><img src="{{ .thumb.RelPermalink }}" width="{{ .thumb.Width }}" height="{{ .thumb.Height }}" alt="{{ $c }}" loading="lazy"></a>{{ end }}
+  {{ end }}{{ end }}{{ end }}
+  </div>
+  <p><a href="{{ "photos/" | relURL }}">See all photos</a></p>
+</section>
+{{ end }}

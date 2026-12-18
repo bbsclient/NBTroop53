@@ -1,0 +1,12 @@
+{{- /* Takes a gallery path like "summer/photo.jpg" and returns {thumb, full}, or false if the file is missing. */ -}}
+{{- $out := false -}}
+{{- with resources.Get (printf "images/gallery/%s" .) -}}
+  {{- $thumb := . -}}
+  {{- if gt .Width 700 }}{{ $thumb = .Resize "700x webp q78" }}{{ else }}{{ $thumb = .Process "webp q80" }}{{ end -}}
+  {{- $full := . -}}
+  {{- if gt .Width 1600 }}{{ $full = .Resize "1600x webp q82" }}{{ else }}{{ $full = .Process "webp q85" }}{{ end -}}
+  {{- $out = dict "thumb" $thumb "full" $full -}}
+{{- else -}}
+  {{- warnf "Missing gallery image: %s" . -}}
+{{- end -}}
+{{- return $out -}}

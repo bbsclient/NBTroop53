@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+{{ range hugo.Data.gallery.albums }}
+  <h2>{{ .title }}</h2>
+  <div class="grid">
+  {{ range .photos }}
+    {{ $c := .caption }}
+    {{ with partial "photo.html" .file }}
+    <a class="ph" href="{{ .full.RelPermalink }}" data-caption="{{ $c }}"><img src="{{ .thumb.RelPermalink }}" width="{{ .thumb.Width }}" height="{{ .thumb.Height }}" alt="{{ $c }}" loading="lazy"></a>
+    {{ end }}
+  {{ end }}
+  </div>
+{{ end }}
+</div>
+<dialog id="lb" aria-label="Photo viewer">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-x" aria-label="Close">&times;</button>
+  <button type="button" class="lb-prev" aria-label="Previous photo">&lsaquo;</button>
+  <button type="button" class="lb-next" aria-label="Next photo">&rsaquo;</button>
+</dialog>
+{{ end }}

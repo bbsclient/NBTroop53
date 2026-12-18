@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+{{ $r := hugo.Data.resources.resources }}
+{{ $groups := slice (dict "title" "Troop 53" "items" $r.troop_resources) (dict "title" "Potawatomi Area Council" "items" $r.council_resources) (dict "title" "Scouts BSA" "items" $r.bsa_resources) }}
+<div class="wrap">
+{{ range $groups }}
+  <h2>{{ .title }}</h2>
+  <ul class="links">
+  {{ range .items }}
+    {{ $url := cond (hasPrefix .url "http") .url (.url | relURL) }}
+    <li><a href="{{ $url }}"><strong>{{ .title }}</strong><span>{{ .description }}</span></a>{{ if eq .type "file_download" }}<em class="tag">Download</em>{{ end }}</li>
+  {{ end }}
+  </ul>
+{{ end }}
+</div>
+{{ end }}
