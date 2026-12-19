@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<div class="wrap">
+  <div class="facts">
+    <div><span>When</span><strong>{{ site.Params.meetingDay }}, {{ site.Params.meetingTime }}</strong></div>
+    <div><span>Where</span><strong>{{ site.Params.charterOrg }}</strong>Sunny Slope Road, New Berlin. Use the lower rear door.</div>
+    <div><span>Who</span><strong>Youth ages 11 to 17</strong>Or age 10 if finished fifth grade or earned the Arrow of Light.</div>
+  </div>
+  <div class="prose prose-join">{{ .Content }}</div>
+</div>
+{{ end }}
