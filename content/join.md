@@ -1,31 +1,33 @@
 ---
 title: Join us
-description: How to visit a Troop 53 meeting and join Scouts BSA in New Berlin, Wisconsin.
+description: Visit a Troop 53 meeting, then join Scouts BSA in New Berlin, Wisconsin.
+layout: join
 ---
 
-New to Scouting? The easiest first step is to come to a meeting. Scouts and parents are welcome to visit, meet the leaders and see what a Monday night looks like.
+## New to Scouting?
 
-## Visit a meeting
-
-We meet **Mondays, 7:00 to 8:00 PM** at Forest Park Presbyterian Church on Sunny Slope Road in New Berlin. Park at the church and use the lower rear door to reach the community room.
-
-## Who can join
-
-Scouts BSA is for youth ages 11 through 17, or age 10 if they have finished fifth grade or earned the Arrow of Light. If you are not sure whether your child is ready, ask us. We are happy to talk it through.
+The easiest first step is to visit a meeting. Youth and parents are welcome to come, meet the leaders and see what a Monday night looks like. Not sure if a youth is ready to join? Ask us. We are happy to talk it through.
 
 ## How to join
 
-1. Come to a meeting and meet the Scoutmaster and troop leaders.
-2. New to scouting, fill out an [Online Application](https://beascout.scouting.org/units/ecf7d3fb-470a-42e6-ac56-5f17960edb8e).  Leaders will help with any questions.
+Youth and adults join the same way, and online is the preferred method. Choose the path that fits.
 
-Transfering from another troop or pack?  We can help you transfer your existing membership to Troop 53.
+{{< paths >}}
 
-## Adults
+{{< path title="I'm new to Scouting" for="First-time youth and adult volunteers" button="Join online" href="https://beascout.scouting.org/units/ecf7d3fb-470a-42e6-ac56-5f17960edb8e" >}}
+1. **Visit a meeting.** Meet the Scoutmaster and troop leaders and see how the troop works.
+2. **Apply online.** Youth and adults use the same application.
+3. **Ask us anything.** Leaders will help with any questions along the way.
+{{< /path >}}
 
-Troop 53 is youth led and adult supported. If you would like to help, start with the [Adult Application](https://beascout.scouting.org/units/ecf7d3fb-470a-42e6-ac56-5f17960edb8e) and talk to any troop leader. The [Leaders](../leaders/) page shows who to ask.
+{{< path title="I'm already in Scouting" for="Youth and adult leaders registered with another pack, troop or unit" button="Open My Applications" href="https://my.scouting.org/tools/my-applications" style="ghost" >}}
+1. **Sign in to My.Scouting.org** and open My Applications.
+2. **Select the Transfer / Multiple Applications tab.**
+3. **Choose your option.** *Transfer* moves your membership to Troop 53. *Multiple* registers you with Troop 53 and keeps your existing membership.
+{{< /path >}}
 
-If you are already an approved BSA leader in another unit, you can multiple register or transfer at [My.Scouting.Org](https://my.scouting.org)
+{{< /paths >}}
 
-## Questions
+## Need help?
 
-Email [Troop53@pacunits.org](mailto:Troop53@pacunits.org) and a leader will get back to you.
+Either way, we are glad to help. Email [Troop53@pacunits.org](mailto:Troop53@pacunits.org) or ask any troop leader at a meeting. The [Leaders](../leaders/) page shows who to ask.

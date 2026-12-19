@@ -1,0 +1,6 @@
+<section class="path{{ with .Get "style" }} path-{{ . }}{{ end }}">
+  <h3>{{ .Get "title" }}</h3>
+  {{ with .Get "for" }}<p class="path-for">{{ . }}</p>{{ end }}
+  <div class="path-body">{{ .Page.RenderString (dict "display" "block") .Inner }}</div>
+  {{ with .Get "button" }}<p><a class="btn{{ if eq ($.Get "style") "ghost" }} btn-ghost{{ end }}" href="{{ $.Get "href" }}">{{ . }}</a></p>{{ end }}
+</section>

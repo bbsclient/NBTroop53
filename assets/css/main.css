@@ -150,3 +150,31 @@ dialog button{position:fixed;background:rgba(0,0,0,.55);color:#fff;border:2px so
   .hero,.page-head,.band{background:none}
   a{color:#000}
 }
+
+/* join paths */
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:1.25rem 0 2rem;max-width:68rem}
+@media (max-width:50rem){.paths{grid-template-columns:1fr}}
+.path{border:1px solid var(--line);border-top:6px solid var(--red);border-radius:.5rem;padding:1.25rem 1.4rem;background:var(--soft);display:flex;flex-direction:column}
+.path-ghost{border-top-color:var(--navy);background:transparent}
+.path h3{font-size:1.5rem;margin-bottom:.1rem}
+.path-for{color:var(--muted);font-size:1rem;margin-bottom:1rem}
+.path-body{flex:1}
+.path-body ul{padding-left:1.2rem;margin:0 0 1rem}
+.path-body li{margin-bottom:.6rem}
+.path .btn{margin-top:.25rem}
+.paths+h2{margin-top:.5rem}
+.prose-join{max-width:none}
+.prose-join>p,.prose-join>h2{max-width:42rem}
+
+/* join page */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.5rem 0 1.25rem}
+.facts div{background:var(--soft);border-top:5px solid var(--red);border-radius:.4rem;padding:.9rem 1.1rem;font-size:1rem;line-height:1.4}
+.facts span{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin-bottom:.2rem}
+.facts strong{display:block;font:700 1.2rem/1.25 var(--head);margin-bottom:.25rem}
+@media (max-width:50rem){.facts{grid-template-columns:1fr}}
+.prose ol{list-style:none;counter-reset:step;padding:0}
+.prose ol>li{counter-increment:step;position:relative;padding-left:3.1rem;margin-bottom:1.1rem}
+.prose ol>li::before{content:counter(step);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 1.1rem var(--head)}
+
+/* keeps the "already in Scouting" card border visible in dark mode */
+@media (prefers-color-scheme:dark){.path-ghost{border-top-color:var(--link)}}

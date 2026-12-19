@@ -2,7 +2,6 @@
 resources:
   troop_resources:
   - { title: 'Troop 53 Handbook', type: file_download, url: "downloads/Troop%2053%20Handbook.pdf", description: "Troop 53 policies"}
-  - { title: 'Troop 53 Online Payments', type: link, url: "https://friends-of-troop-53.square.site/scout-account-contribution", description: 'Pay for outings online'}
   - { title: 'Scout Book', type: link, url: "https://scoutbook.scouting.org/", description: "Advancement records and RSVP's"}
   - { title: 'Troop 53 Facebook Group', type: link, url: "https://www.facebook.com/groups/1468325346749338/", description: 'Private Facebook Group'}
   - { title: 'Adult Driver and Vehicle Information Slip', type: file_download, url: "downloads/AdultDriverInformationRev1.docx", description: 'Must be on file with the troop to be a driver'}
@@ -15,5 +14,5 @@ resources:
   bsa_resources:
   - { title: 'Activity Consent Form [PDF]', type: file_download, url: "https://filestore.scouting.org/filestore/pdf/19-673.pdf", description: 'Permission slip'}
   - { title: 'BSA Medical Form [PDF]', type: file_download, url: "https://filestore.scouting.org/filestore/healthsafety/pdf/680-001_abc.pdf", description: 'Annual medical form'}
-  - { title: 'Boy Scout Adult Application [PDF]', type: file_download, url: "https://filestore.scouting.org/filestore/pdf/524-501.pdf", description: 'Adult new member application'}
-  - { title: 'Boy Scout Youth Application [PDF]', type: file_download, url: "https://filestore.scouting.org/filestore/pdf/524-406.pdf", description: 'Youth new member application'}
+  - { title: 'Scouting America Adult Application [PDF]', type: file_download, url: "https://filestore.scouting.org/filestore/pdf/524-501.pdf", description: 'Adult new member application'}
+  - { title: 'Scouting America Youth Application [PDF]', type: file_download, url: "https://filestore.scouting.org/filestore/pdf/524-406.pdf", description: 'Youth new member application'}
