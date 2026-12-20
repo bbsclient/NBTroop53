@@ -46,3 +46,4 @@ jobs:
           server-dir: ${{ secrets.FTP_DIR }}
           local-dir: ./public/
           protocol: ftp   # change to "ftp" only if the host does not support FTPS
+          timeout: 190000
